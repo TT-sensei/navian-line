@@ -61,7 +61,7 @@ header.top{
   background:var(--card); border-radius:28px; box-shadow:var(--shadow);
   display:grid; grid-template-columns:1.15fr .85fr; overflow:hidden; margin-bottom:18px;
 }
-.hero-text{padding:20px 28px 18px;}
+.hero-text{padding:16px 28px 14px;}
 .hero-tag{
   display:inline-block; background:#e5f4ff; color:var(--blue-dark);
   font-weight:900; font-size:14px; padding:5px 14px; border-radius:999px; margin-bottom:12px;
@@ -83,12 +83,12 @@ header.top{
 .hero-lineup .flag.back{color:var(--muted);}
 .hero-lineup img{flex:1 1 0; min-width:0; max-width:66px; height:auto;}
 
-.section-title{font-size:22px; margin:22px 4px 12px; display:flex; align-items:center; gap:10px;}
+.section-title{font-size:22px; margin:16px 4px 10px; display:flex; align-items:center; gap:10px;}
 .section-title::after{content:""; flex:1; height:3px; border-radius:3px; background:rgba(47,143,232,.25);}
 .step-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:12px;}
 .step-card{
   text-align:left; background:var(--card); border:3px solid transparent; border-radius:var(--radius);
-  box-shadow:var(--shadow); padding:16px 14px 14px; position:relative;
+  box-shadow:var(--shadow); padding:13px 14px 11px; position:relative;
   transition:transform .1s ease, border-color .15s ease;
 }
 .step-card:hover{transform:translateY(-3px);}
@@ -120,6 +120,9 @@ header.top{
 .sub-card h3{margin:0 0 4px; font-size:21px;}
 .sub-card p{margin:0; color:var(--muted); font-weight:700; font-size:15px; line-height:1.5;}
 .sub-card.review:hover{border-color:var(--gold);}
+.sub-card.compare{border-color:#ffe1a8; background:linear-gradient(135deg,#fffaf0,#fff);}
+.sub-card.compare:hover{border-color:var(--gold);}
+.sub-card .compare-badge{display:inline-block;background:#fff3cf;color:#8a6400;font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;margin-bottom:5px;}
 .sub-card.record:hover{border-color:var(--blue);}
 .note{color:var(--muted); font-size:14px; font-weight:700; text-align:center; margin:20px 0 0; line-height:1.7;}
 
@@ -136,15 +139,31 @@ header.top{
 }
 .prompt-row{display:flex; align-items:center; gap:14px; margin-bottom:8px;}
 .prompt-row img.riku-face{width:76px;height:76px;object-fit:cover;border-radius:50%;background:var(--soft);flex:0 0 auto;}
+.prompt-wrap{flex:1; min-width:0;}
 .prompt{
   font-size:31px; font-weight:900; line-height:1.45;
-  background:var(--soft); border-radius:20px; padding:14px 22px; flex:1;
+  background:var(--soft); border-radius:20px; padding:14px 22px;
 }
+.dir-guide{
+  display:none; align-items:center; gap:9px; margin-top:9px;
+  background:#fff6da; border:3px solid #f3d98a; color:#7a5a00;
+  border-radius:999px; padding:5px 16px 5px 8px; font-size:17px; font-weight:900;
+}
+.dir-guide.show{display:inline-flex;}
+.dir-guide .dir-arrow{
+  width:38px;height:38px;border-radius:50%;background:var(--gold);color:#5b4300;
+  display:inline-flex;align-items:center;justify-content:center;font-size:25px;line-height:1;flex:0 0 auto;
+}
+.dir-guide .dir-from{background:#fff;border-radius:999px;padding:3px 12px;white-space:nowrap;}
+.dir-guide span{white-space:nowrap;}
 .prompt .hl{color:var(--blue-dark);}
 .prompt .hl-red{color:#d64545;}
 .lineup-zone{margin-top:14px;}
-.ends{display:flex; justify-content:space-between; padding:0 6px; margin-bottom:2px;}
-.end-label{font-size:17px; font-weight:900; padding:4px 16px; border-radius:999px;}
+.ends{display:flex; justify-content:space-between; align-items:center; padding:0 6px; margin-bottom:2px;}
+.end-label{font-size:17px; font-weight:900; padding:4px 16px; border-radius:999px; white-space:nowrap;}
+.end-label.start{box-shadow:0 0 0 3px var(--gold); transform:scale(1.07);}
+.end-label.start::after{content:" ここから"; font-size:13px;}
+.dir-arrow-row{font-size:30px; font-weight:900; color:var(--blue); line-height:1; letter-spacing:.18em;}
 .end-label.front{background:#ffe3e3; color:#c23b3b;}
 .end-label.back{background:#e8edf5; color:var(--muted);}
 .lineup{
@@ -182,7 +201,13 @@ button.slot.tappable:hover .frame{border-color:#9fd0f5; background:rgba(255,255,
   border:3px dashed #9fc6e8; background:rgba(255,255,255,.75); align-items:center;
   color:var(--blue-dark); font-size:15px; font-weight:900; text-align:center; padding:4px;
 }
-.slot.empty-slot.ready .frame{border-color:var(--gold); background:#fff6da; animation:pulse 1s ease-in-out infinite;}
+.slot.empty-slot.ready .frame{border-color:var(--gold); background:#fff6da; animation:pulse 1s ease-in-out infinite; box-shadow:0 0 0 5px rgba(245,184,30,.35);}
+.slot.empty-slot .ghost-img{width:92%;height:92%;object-fit:contain;opacity:.38;filter:saturate(.75);}
+.slot.empty-slot .ghost-label{
+  position:absolute; left:50%; bottom:5px; transform:translateX(-50%);
+  background:var(--gold); color:#5b4300; font-size:13px; font-weight:900;
+  padding:2px 10px; border-radius:999px; white-space:nowrap;
+}
 @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.045);}}
 @keyframes hop{0%{transform:translateY(0);}40%{transform:translateY(-16px);}100%{transform:translateY(0);}}
 .slot.hop .frame{animation:hop .55s ease;}
@@ -215,6 +240,8 @@ button.slot.tappable:hover .frame{border-color:#9fd0f5; background:rgba(255,255,
     linear-gradient(180deg,#e3f3ff 0%,#eef9ef 84%,#cde9d2 84.2%,#bfe3c7 100%);
 }
 .v-end{font-size:15px; font-weight:900; padding:3px 16px; border-radius:999px;}
+.v-end.start{box-shadow:0 0 0 3px var(--gold); transform:scale(1.07);}
+.v-end.start::after{content:" ここから"; font-size:12px;}
 .v-end.top{background:#dff2ff; color:var(--blue-dark);}
 .v-end.bottom{background:#e2f6e9; color:var(--green-dark);}
 .vertical .slot{
@@ -237,10 +264,15 @@ button.slot.tappable:hover .frame{border-color:#9fd0f5; background:rgba(255,255,
 .action-area{margin-top:16px; min-height:86px; display:flex; flex-direction:column; align-items:center; gap:12px;}
 .choices{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
 .choice-num{
-  min-width:104px; padding:14px 10px; font-size:32px; font-weight:900;
+  min-width:152px; padding:10px 10px 12px; font-size:32px; font-weight:900;
   background:#fff; border:4px solid var(--blue); color:var(--blue-dark);
   border-radius:20px; box-shadow:0 5px 0 rgba(31,111,192,.35);
+  display:flex; flex-direction:column; align-items:center; gap:5px;
 }
+.choice-icons{display:flex; justify-content:center; align-items:flex-end; gap:2px; min-height:34px; max-width:168px; flex-wrap:wrap;}
+.choice-icons img{width:30px;height:30px;object-fit:contain;pointer-events:none;}
+.choice-icons img.faded{opacity:.32; filter:grayscale(.55);}
+.choice-icons img.pos{outline:3px solid var(--gold); outline-offset:1px; border-radius:50%; background:#fff6da; transform:scale(1.18);}
 .choice-num:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(31,111,192,.35);}
 .choice-num.picked-right{background:#e2f6e9; border-color:var(--green); color:var(--green-dark);}
 .choice-num.picked-wrong{background:#ffecec; border-color:#f0a3a3; color:#c23b3b;}
@@ -250,10 +282,12 @@ button.slot.tappable:hover .frame{border-color:#9fd0f5; background:rgba(255,255,
   width:118px; background:#fff; border:4px solid var(--line); border-radius:20px;
   padding:8px 6px 6px; display:flex; flex-direction:column; align-items:center; gap:2px;
   box-shadow:0 5px 0 rgba(47,90,140,.12);
+  transition:transform .14s ease, border-color .14s ease, background .14s ease, box-shadow .14s ease;
 }
-.tray-item img{width:82px;height:82px;object-fit:contain;pointer-events:none;}
+.tray-item img{width:82px;height:82px;object-fit:contain;pointer-events:none;transition:transform .14s ease;}
 .tray-item .name{font-size:13px; font-weight:800; color:var(--muted);}
-.tray-item.picked{border-color:var(--gold); background:#fff6da; box-shadow:0 5px 0 rgba(210,154,13,.45);}
+.tray-item.picked{border-color:var(--gold); background:#fff6da; box-shadow:0 8px 0 rgba(210,154,13,.45),0 0 0 4px rgba(245,184,30,.3); transform:scale(1.08) translateY(-5px);}
+.tray-item.picked img{transform:scale(1.14);}
 .tray-item .picked-mark{font-size:13px; font-weight:900; color:#8a6400; min-height:17px;}
 .hint-text{font-size:18px; font-weight:800; color:var(--muted); text-align:center; margin:0;}
 .feedback{
@@ -320,7 +354,14 @@ footer{text-align:center; color:var(--muted); font-size:13px; font-weight:700; m
   .v-end{font-size:12px; padding:3px 8px; white-space:nowrap;}
   .stage.vertical-stage .action-area{margin-top:12px;}
   .stage.vertical-stage .hint-text{font-size:15px;}
-  .stage.vertical-stage .choice-num{min-width:72px; font-size:26px; padding:10px 6px;}
+  .stage.vertical-stage .choice-num{min-width:82px; font-size:26px; padding:8px 5px;}
+  .choice-num{min-width:112px;}
+  .choice-icons{max-width:118px; min-height:27px;}
+  .choice-icons img{width:24px;height:24px;}
+  .dir-guide{font-size:14px; padding-right:10px; flex-wrap:wrap; border-radius:20px; row-gap:4px;}
+  .dir-arrow-row{font-size:21px; letter-spacing:.05em;}
+  .end-label{font-size:15px; padding:4px 11px;}
+  .dir-guide .dir-arrow{width:32px;height:32px;font-size:21px;}
   .stage.vertical-stage .tray{gap:8px;}
   .stage.vertical-stage .tray-item{width:86px;}
   .stage.vertical-stage .tray-item img{width:54px; height:54px;}
@@ -380,6 +421,14 @@ footer{text-align:center; color:var(--muted); font-size:13px; font-weight:700; m
     <div class="step-grid" id="stepGrid"></div>
 
     <div class="sub-grid">
+      <button class="sub-card compare" id="cardCompare" type="button">
+        <img id="compareImg" alt="">
+        <span>
+          <span class="compare-badge">おすすめ</span>
+          <h3>ちがいを くらべよう！</h3>
+          <p id="compareDesc">おなじ ならびで「3ばんめ」と「3にん」の ちがいを 見よう（6もん）</p>
+        </span>
+      </button>
       <button class="sub-card review" id="cardReview" type="button">
         <img id="reviewImg" alt="">
         <span>
@@ -395,7 +444,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; font-weight:700; m
         </span>
       </button>
     </div>
-    <p class="note">ナビアンの かずは、せいかいすると ふえて、まちがえると へるよ。<br>きろくは この たんまつの 中に ほぞんされます。</p>
+    <p class="note">ナビアンの かずは、もんだいの しゅるいごとに せいかいすると ふえて、まちがえると へるよ。<br>きろくは この たんまつの 中に ほぞんされます。</p>
   </main>
 
   <!-- ===== play ===== -->
@@ -407,11 +456,15 @@ footer{text-align:center; color:var(--muted); font-size:13px; font-weight:700; m
     <section class="stage">
       <div class="prompt-row">
         <img class="riku-face" id="rikuFace" alt="りく">
-        <div class="prompt" id="promptText"></div>
+        <div class="prompt-wrap">
+          <div class="prompt" id="promptText"></div>
+          <div class="dir-guide" id="dirGuide"></div>
+        </div>
       </div>
       <div class="lineup-zone">
         <div class="ends" id="endsRow">
           <span class="end-label front" id="endLeft">まえ</span>
+          <span class="dir-arrow-row" id="dirArrowRow" aria-hidden="true"></span>
           <span class="end-label back" id="endRight">うしろ</span>
         </div>
         <div class="lineup" id="lineup"></div>
@@ -508,7 +561,7 @@ const STEPS = [
   { id:1, name:"なんばんめ？", desc:"まえ・うしろ・みぎ・ひだりから かぞえよう", color:"c-blue",
     cats:["order_front","order_back","order_left","order_right"] },
   { id:2, name:"なんにん？", desc:"ぜんぶで なんにん・なんばんめまで なんにん", color:"c-green",
-    cats:["count_range","count_total","order_num"] },
+    cats:["count_range","count_total","order_num","compare_until"] },
   { id:3, name:"どこかな？", desc:"あいだ・まんなか・となり・すぐまえ・すぐうしろ", color:"c-orange",
     cats:["between","center","neighbor","rel"] },
   { id:4, name:"ならべよう！", desc:"きまった ばしょに ナビアンを おこう", color:"c-purple",
@@ -516,7 +569,7 @@ const STEPS = [
   { id:5, name:"うえ・した", desc:"たてに ならんだよ。うえから・したから かぞえよう", color:"c-teal",
     cats:["order_top","order_bottom","rel_vertical","between_vertical","place_vertical"] },
   { id:6, name:"まとめ", desc:"いろんな もんだいに チャレンジ", color:"c-pink",
-    cats:["order_front","order_back","count_range","between","center","neighbor","rel","place_order","order_top","rel_vertical"] }
+    cats:["order_front","order_back","count_range","between","center","neighbor","rel","place_order","order_top","rel_vertical","compare_until"] }
 ];
 const CAT_LABELS = {
   order_front:"まえから なんばんめ", order_back:"うしろから なんばんめ",
@@ -529,14 +582,17 @@ const CAT_LABELS = {
   rel_vertical:"すぐうえ・すぐした", between_vertical:"うえ・したの あいだ",
   place_vertical:"うえ・したに おこう",
   place_order:"ならべよう",
-  place_center:"まんなかに おこう", place_between:"あいだに おこう"
+  place_center:"まんなかに おこう", place_between:"あいだに おこう",
+  compare_order:"くらべよう・なんばんめ",
+  compare_count:"くらべよう・なんにん",
+  compare_until:"なんばんめまで ぜんぶ"
 };
 const QUESTIONS_PER_SESSION = 5;
 
 /* ---------- storage ---------- */
 const Store = (() => {
   const KEY = "navian-line-v1";
-  const blank = () => ({ sound:true, total:0, firstCorrect:0, cats:{}, mistakes:{}, clearedSteps:[] });
+  const blank = () => ({ sound:true, total:0, firstCorrect:0, cats:{}, mistakes:{}, clearedSteps:[], levels:{} });
   let data = blank();
   try {
     const raw = localStorage.getItem(KEY);
@@ -566,6 +622,19 @@ const Store = (() => {
       if (!data.clearedSteps.includes(stepId)) { data.clearedSteps.push(stepId); save(); }
     },
     mistakeCount(){ return Object.values(data.mistakes).reduce((a,b)=>a+b,0); },
+    /* もんだいの しゅるいごとに 人数レベル（3〜8）を覚える */
+    level(cat, base){
+      if (!data.levels) data.levels = {};
+      const v = data.levels[cat];
+      return Number.isFinite(v) ? Math.max(3, Math.min(8, v)) : (base || 5);
+    },
+    bumpLevel(cat, delta, base, cap){
+      if (!data.levels) data.levels = {};
+      const now = this.level(cat, base);
+      data.levels[cat] = Math.max(3, Math.min(cap || 8, now + delta));
+      save();
+      return data.levels[cat];
+    },
     reset(){ const s = data.sound; data = blank(); data.sound = s; save(); }
   };
 })();
@@ -623,12 +692,14 @@ const seqText = k => Array.from({length:k},(_,i)=>i+1).join("・");
 /* ---------- question generator ----------
    まえ = ひだりのはし（はたの ところ）。うしろ = みぎのはし。
    「なんばんめ（1にん）」と「なんにん（かず）」を くべつする。 */
-function genQuestion(cat, n){
+function genQuestion(cat, n, opts){
+  opts = opts || {};
   n = Math.max(3, Math.min(8, n));
   const vertical = ["order_top","order_bottom","rel_vertical","between_vertical","place_vertical"].includes(cat);
+  if (opts.lineup) n = opts.lineup.length;
   if (vertical) n = Math.min(n, 6);   /* たては 1がめんに おさまる 6にんまで */
   if (cat === "center" || cat === "place_center") { if (n % 2 === 0) n = n >= 8 ? 7 : n + 1; }
-  const lineup = pickNavians(n);
+  const lineup = opts.lineup ? opts.lineup.slice(0, n) : pickNavians(n);
   const q = { cat, n, lineup, type:"touch", answerIdxs:[], anchors:[], hintSeq:[], explain:"", hint:"", layout: vertical ? "vertical" : "row" };
 
   if (["order_front","order_back","order_left","order_right"].includes(cat)) {
@@ -758,6 +829,36 @@ function genQuestion(cat, n){
     q.hint = "うえの子と したの子の あいだに いる子を 見てみよう。";
     q.explain = `あいだに いるのは ${q.answerIdxs.map(i=>lineup[i].name).join("と ")}。${gap}にんだね！`;
   }
+  else if (cat === "compare_order" || cat === "compare_count" || cat === "compare_until") {
+    /* ちがいをくらべよう：おなじ ならび・おなじ k で
+       「kばんめ（1にん）」「kばんめまで kにん（かず）」「kばんめまでの kにん ぜんぶ」を比べる */
+    const fromLeft = opts.fromLeft !== undefined ? !!opts.fromLeft : Math.random() < 0.6;
+    const dirLabel = fromLeft ? "まえから" : "うしろから";
+    const k = opts.k ? Math.max(2, Math.min(n-1, opts.k)) : randInt(2, Math.max(2, n-1));
+    const seq = fromLeft ? [...Array(k).keys()] : Array.from({length:k},(_,i)=>n-1-i);
+    const kth = seq[k-1];
+    q.compare = { fromLeft, k, part: opts.part || null };
+    q.hintSeq = seq.slice();
+    if (cat === "compare_order") {
+      q.prompt = `<span class="hl">${dirLabel} ${k}ばんめ</span>は どれ？<br>タッチしてね`;
+      q.answerIdxs = [kth];
+      q.hint = `${dirLabel} 1・2・3…と かぞえて、${k}ばんめの 1にんを 見つけよう。`;
+      q.explain = `${dirLabel} ${seqText(k)}。${k}ばんめは ${lineup[kth].name}、1にんのことだね！`;
+    } else if (cat === "compare_count") {
+      q.type = "choiceNum"; q.unit = "にん"; q.answerNum = k;
+      q.choices = numChoices(k, n);
+      q.anchors = [kth];
+      q.prompt = `${dirLabel} <span class="hl">${k}ばんめまで</span> なんにん いる？`;
+      q.hint = `${dirLabel} ${k}ばんめまで、ゆびで おさえながら かぞえよう。`;
+      q.explain = `${dirLabel} ${seqText(k)}。${k}ばんめまでで ${k}にんだね！`;
+    } else {
+      q.type = "multi";
+      q.answerIdxs = seq.slice();
+      q.prompt = `${dirLabel} <span class="hl">${k}ばんめまでの ${k}にん</span>を<br>ぜんぶ タッチしよう`;
+      q.hint = `${dirLabel} 1ばんめから ${k}ばんめまで、じゅんに タッチしてみよう。`;
+      q.explain = `${dirLabel} ${k}ばんめまでの ${k}にん、ぜんぶ えらべたね！ ${k}ばんめは その中の さいごの 1にんだよ。`;
+    }
+  }
   else if (cat === "place_vertical") {
     q.type = "place";
     let emptyIdx, whereText, explainWhere;
@@ -844,6 +945,10 @@ const App = (() => {
   function renderHome(){
     $("rikuHeroFace").src = RIKU.normal;
     $("heroGroupImg").src = RIKU.group;
+    $("compareImg").src = NAVIANS[8].img;
+    $("compareDesc").textContent = Store.data.clearedSteps.includes("compare")
+      ? "クリア！ おなじ ならびで「ばんめ」と「にん」の ちがいを もういちど 見よう（6もん）"
+      : "おなじ ならびで「3ばんめ」と「3にん」の ちがいを 見よう（6もん）";
     $("reviewImg").src = NAVIANS[0].img;
     $("recordImg").src = NAVIANS[5].img;
     const hero = pickNavians(6);
@@ -878,7 +983,7 @@ const App = (() => {
     const step = STEPS.find(s=>s.id===stepId);
     if (step.cats.length === QUESTIONS_PER_SESSION) {
       session = { stepId, title:`ステップ${step.id}「${step.name}」`, cats:shuffle(step.cats), index:0,
-                  n:4, firstCorrect:0, review:false };
+                  n:4, baseN:4, total:QUESTIONS_PER_SESSION, firstCorrect:0, review:false };
       show("Play"); loadQuestion(); return;
     }
     const cats = [];
@@ -889,7 +994,8 @@ const App = (() => {
       cats.push(c); last = c;
     }
     session = { stepId, title:`ステップ${step.id}「${step.name}」`, cats, index:0,
-                n: stepId===1 ? 4 : 5, firstCorrect:0, review:false };
+                n: stepId===1 ? 4 : 5, baseN: stepId===1 ? 4 : 5,
+                total:QUESTIONS_PER_SESSION, firstCorrect:0, review:false };
     show("Play"); loadQuestion();
   }
   function startReview(){
@@ -898,24 +1004,82 @@ const App = (() => {
     const list = [];
     for (let i=0;i<QUESTIONS_PER_SESSION;i++) list.push(cats[i % cats.length]);
     session = { stepId:null, title:"にがてを れんしゅう", cats:shuffle(list), index:0,
-                n:4, firstCorrect:0, review:true };
+                n:4, baseN:4, total:QUESTIONS_PER_SESSION, firstCorrect:0, review:true };
     show("Play"); loadQuestion();
+  }
+
+  function startCompare(){
+    /* おなじ ならびで3問×2セット（まえから／うしろから） */
+    const specs = [];
+    [true, false].forEach(fromLeft => {
+      const n = fromLeft ? 6 : 7;
+      const lineup = pickNavians(n);
+      const k = randInt(3, n-2);
+      ["compare_order","compare_count","compare_until"].forEach((cat,i) =>
+        specs.push({ cat, lineup, k, fromLeft, part:i+1 }));
+    });
+    session = { stepId:null, compare:true, title:"ちがいを くらべよう！",
+                cats:specs.map(x=>x.cat), specs, index:0,
+                n:6, baseN:6, total:specs.length, firstCorrect:0, review:false };
+    show("Play"); loadQuestion();
+  }
+
+  /* 方向ガイド：どこから どちらへ かぞえるかを 見える形にする */
+  function deriveDir(q){
+    const t = q.prompt.replace(/<[^>]+>/g, "");
+    if (t.includes("すぐうえ")) return { arrow:"↑", from:"したの子から", label:"すぐ うえを 見よう", start:"bottom" };
+    if (t.includes("すぐした")) return { arrow:"↓", from:"うえの子から", label:"すぐ したを 見よう", start:"top" };
+    if (t.includes("うえから")) return { arrow:"↓", from:"うえから", label:"したへ かぞえよう", start:"top" };
+    if (t.includes("したから")) return { arrow:"↑", from:"したから", label:"うえへ かぞえよう", start:"bottom" };
+    if (t.includes("すぐまえ")) return { arrow:"←", from:"まえは はたのほう", label:"すぐ まえを 見よう", start:"left" };
+    if (t.includes("すぐうしろ")) return { arrow:"→", from:"うしろは はたの はんたい", label:"すぐ うしろを 見よう", start:"right" };
+    if (t.includes("ひだりから")) return { arrow:"→", from:"ひだりから", label:"みぎへ かぞえよう", start:"left" };
+    if (t.includes("みぎから")) return { arrow:"←", from:"みぎから", label:"ひだりへ かぞえよう", start:"right" };
+    if (t.includes("うしろから")) return { arrow:"←", from:"うしろから", label:"まえへ かぞえよう", start:"right" };
+    if (t.includes("まえから") || q.cat === "count_total")
+      return { arrow:"→", from:"まえから", label:"うしろへ かぞえよう", start:"left" };
+    if (q.cat === "between_vertical") return { arrow:"↕", from:"うえと したの", label:"あいだを 見よう", start:null };
+    if (q.cat === "between" || q.cat === "place_between")
+      return { arrow:"↔", from:"2にんの", label:"あいだを 見よう", start:null };
+    if (q.cat === "neighbor") return { arrow:"↔", from:"すぐ よこの", label:"となりを 見よう", start:null };
+    if (q.cat === "center" || q.cat === "place_center")
+      return { arrow:"↔", from:"りょうはしから", label:"まんなかを 見よう", start:null };
+    return null;
   }
 
   function loadQuestion(){
     clearHints();
     attempts = 0; selected = new Set(); trayPicked = null; locked = false;
-    q = genQuestion(session.cats[session.index], session.n);
-    $("playTitle").textContent = session.title;
+    const spec = session.specs ? session.specs[session.index] : null;
+    const cat = session.cats[session.index];
+    /* しゅるいごとの レベルで 人数を決める（くらべようは おなじ ならびを保つ） */
+    session.n = spec ? spec.lineup.length : Store.level(cat, session.baseN || 5);
+    q = genQuestion(cat, session.n, spec || undefined);
+    q.dir = deriveDir(q);
+    $("playTitle").textContent = session.title +
+      (spec ? `（${spec.fromLeft ? "まえから" : "うしろから"}・${spec.part}/3）` : "");
     $("progressDots").innerHTML =
-      Array.from({length:QUESTIONS_PER_SESSION},(_,i)=>
+      Array.from({length:session.total},(_,i)=>
         `<span class="dot ${i<session.index?"done":i===session.index?"now":""}"></span>`).join("") +
-      `<span>${session.index+1} / ${QUESTIONS_PER_SESSION}</span>`;
+      `<span>${session.index+1} / ${session.total}</span>`;
     $("rikuFace").src = RIKU.normal;
     $("promptText").innerHTML = q.prompt;
     const ends = q.ends || ["まえ","うしろ"];
     $("endLeft").textContent = ends[0];
     $("endRight").textContent = ends[1];
+    $("endLeft").classList.toggle("start", !!q.dir && q.dir.start === "left");
+    $("endRight").classList.toggle("start", !!q.dir && q.dir.start === "right");
+    $("dirArrowRow").textContent = q.dir && (q.dir.arrow === "→" || q.dir.arrow === "←")
+      ? q.dir.arrow.repeat(3) : (q.dir && q.dir.arrow === "↔" ? "←→" : "");
+    const guide = $("dirGuide");
+    if (q.dir) {
+      guide.innerHTML = `<span class="dir-arrow">${q.dir.arrow}</span>` +
+        `<span class="dir-from">${q.dir.from}</span><span>${q.dir.label}</span>` +
+        (q.compare ? `<span>おなじ ならびだよ</span>` : "");
+      guide.classList.add("show");
+    } else {
+      guide.innerHTML = ""; guide.classList.remove("show");
+    }
     $("endsRow").classList.toggle("hidden", q.layout === "vertical");
     document.querySelector(".stage").classList.toggle("vertical-stage", q.layout === "vertical");
     hideFeedback();
@@ -928,7 +1092,7 @@ const App = (() => {
     const isVertical = q.layout === "vertical";
     $("lineup").classList.toggle("vertical", isVertical);
     $("lineup").innerHTML =
-      (isVertical ? `<div class="v-end top">いちばん うえ</div>` : "") +
+      (isVertical ? `<div class="v-end top${q.dir && q.dir.start==="top" ? " start" : ""}">いちばん うえ</div>` : "") +
       q.lineup.map((v,i) => {
       if (q.type === "place" && i === q.emptyIdx) {
         return `<button class="slot empty-slot" type="button" data-slot="${i}" aria-label="空いているところ">
@@ -945,7 +1109,7 @@ const App = (() => {
                 <span class="name">${v.name}</span>
               </${tag}>`;
       }).join("") +
-      (isVertical ? `<div class="v-end bottom">いちばん した</div>` : "");
+      (isVertical ? `<div class="v-end bottom${q.dir && q.dir.start==="bottom" ? " start" : ""}">いちばん した</div>` : "");
     document.querySelectorAll("[data-slot]").forEach(el =>
       el.addEventListener("click", () => onSlotTap(Number(el.dataset.slot), el)));
   }
@@ -955,9 +1119,18 @@ const App = (() => {
   function renderActions(){
     const area = $("actionArea");
     if (q.type === "choiceNum") {
-      area.innerHTML = `<div class="choices">` + q.choices.map(v =>
-        `<button class="choice-num" type="button" data-num="${v}">${v}<span class="unit">${q.unit}</span></button>`
-      ).join("") + `</div>`;
+      area.innerHTML = `<div class="choices">` + q.choices.map(v => {
+        /* 数字だけでなく ナビアンの絵でも かず・ばしょが見えるようにする。
+           「にん」は全部、「ばんめ」は最後の1人だけ金色の輪で示す */
+        const icons = Array.from({length:v},(_,i) => {
+          const cls = q.unit === "ばんめ" ? (i === v-1 ? "pos" : "faded") : "";
+          return `<img class="${cls}" src="${NAVIANS[i % NAVIANS.length].img}" alt="">`;
+        }).join("");
+        return `<button class="choice-num" type="button" data-num="${v}" aria-label="${v}${q.unit}">
+                  <span>${v}<span class="unit">${q.unit}</span></span>
+                  <span class="choice-icons" aria-hidden="true">${icons}</span>
+                </button>`;
+      }).join("") + `</div>`;
       area.querySelectorAll("[data-num]").forEach(b =>
         b.addEventListener("click", () => onNumPick(Number(b.dataset.num), b)));
     } else if (q.type === "multi") {
@@ -1039,7 +1212,16 @@ const App = (() => {
       b.querySelector(".picked-mark").textContent = on ? "✓ えらんだ" : "";
     });
     const empty = slotEl(q.emptyIdx);
-    if (empty) empty.classList.add("ready");
+    if (empty) {
+      empty.classList.add("ready");
+      const picked = q.tray.find(v => v.slug === slug);
+      if (picked) {
+        empty.innerHTML = `<span class="count-badge"></span>
+          <span class="frame"><img class="ghost-img" src="${picked.img}" alt="">
+            <span class="ghost-label">ここ？</span></span>
+          <span class="name">　</span>`;
+      }
+    }
     hideFeedback();
   }
 
@@ -1049,7 +1231,8 @@ const App = (() => {
     const firstTry = attempts === 0;
     if (firstTry) session.firstCorrect++;
     Store.record(q.cat, firstTry);
-    session.n = Math.min(8, session.n + (firstTry ? 1 : 0));
+    if (firstTry && !session.specs)
+      Store.bumpLevel(q.cat, 1, session.baseN || 5, q.layout === "vertical" ? 6 : 8);
     Sound.correct();
     $("rikuFace").src = RIKU.celebrate;
     const targets = q.type === "place" ? [q.emptyIdx]
@@ -1077,7 +1260,8 @@ const App = (() => {
     Sound.tryAgain();
     if (el) { el.classList.add("wrong-pick","shake"); setTimeout(()=>el.classList.remove("shake"), 800); }
     if (attempts === 1) {
-      session.n = Math.max(3, session.n - 1);
+      if (!session.specs)
+        Store.bumpLevel(q.cat, -1, session.baseN || 5, q.layout === "vertical" ? 6 : 8);
       $("rikuFace").src = RIKU.encourage;
       showTry(`おしい！ ${q.hint}`);
       countHighlight(q.hintSeq, true);
@@ -1139,22 +1323,25 @@ const App = (() => {
     $("fbFace").src = good ? RIKU.celebrate : RIKU.idea;
     $("fbText").innerHTML = html;
     $("btnNext").classList.toggle("hidden", !withNext);
-    $("btnNext").textContent = session.index + 1 >= QUESTIONS_PER_SESSION ? "けっかへ" : "つぎへ";
+    $("btnNext").textContent = session.index + 1 >= session.total ? "けっかへ" : "つぎへ";
   }
   function hideFeedback(){ $("feedback").className = "feedback"; }
 
   function next(){
     Sound.tap();
-    if (session.index + 1 >= QUESTIONS_PER_SESSION) finish();
+    if (session.index + 1 >= session.total) finish();
     else { session.index++; loadQuestion(); }
   }
   function finish(){
     if (session.stepId) Store.markCleared(session.stepId);
+    if (session.compare) Store.markCleared("compare");
     const score = session.firstCorrect;
     $("resultRiku").src = score >= 4 ? RIKU.complete : RIKU.correct;
     $("resultTitle").textContent = score === 5 ? "ぜんぶ せいかい！" : "よく がんばったね！";
-    $("resultScore").textContent = `${QUESTIONS_PER_SESSION}もんちゅう ${score}もん 1かいめで せいかい！`;
-    $("resultMsg").textContent = session.review
+    $("resultScore").textContent = `${session.total}もんちゅう ${score}もん 1かいめで せいかい！`;
+    $("resultMsg").textContent = session.compare
+      ? "「ばんめ」は 1にんの ばしょ、「にん」は かず。おなじ ならびで くらべられたね！"
+      : session.review
       ? "にがてに チャレンジできたね。せいかいした ぶん、にがてが へっていくよ。"
       : score >= 4 ? "かぞえかたが ばっちりだね。つぎの ステップにも チャレンジしてみよう！"
       : "まちがえた もんだいは「にがてを れんしゅう」に たまっているよ。もういちど やってみよう！";
@@ -1172,16 +1359,20 @@ const App = (() => {
     $("stepBadges").innerHTML = STEPS.map(s =>
       `<span class="step-badge ${d.clearedSteps.includes(s.id) ? "done" : ""}">
          ステップ${s.id}「${s.name}」${d.clearedSteps.includes(s.id) ? " クリア！" : ""}
-       </span>`).join("");
+       </span>`).join("") +
+      `<span class="step-badge ${d.clearedSteps.includes("compare") ? "done" : ""}">
+         ちがいを くらべよう！${d.clearedSteps.includes("compare") ? " クリア！" : ""}
+       </span>`;
     $("recordBars").innerHTML = Object.keys(CAT_LABELS).map(cat => {
       const c = d.cats[cat];
       const pct = c && c.total ? Math.round(c.correct / c.total * 100) : 0;
       const val = c && c.total ? `${c.correct}/${c.total}もん` : "まだ";
       const weak = d.mistakes[cat] ? `　にがて ${d.mistakes[cat]}` : "";
+      const lv = d.levels && d.levels[cat] ? `　${d.levels[cat]}にん` : "";
       return `<div class="bar-row">
                 <span class="label">${CAT_LABELS[cat]}</span>
                 <span class="bar-track"><span class="bar-fill" style="display:block;width:${pct}%"></span></span>
-                <span class="val">${val}${weak}</span>
+                <span class="val">${val}${weak}${lv}</span>
               </div>`;
     }).join("");
     $("btnRecordReview").disabled = Store.mistakeCount() === 0;
@@ -1197,10 +1388,13 @@ const App = (() => {
     $("btnRecord").addEventListener("click", () => { Sound.tap(); renderRecord(); show("Record"); });
     $("cardRecord").addEventListener("click", () => { Sound.tap(); renderRecord(); show("Record"); });
     $("cardReview").addEventListener("click", () => { Sound.tap(); startReview(); });
+    $("cardCompare").addEventListener("click", () => { Sound.tap(); startCompare(); });
     $("btnNext").addEventListener("click", next);
     $("btnAgain").addEventListener("click", () => {
       Sound.tap();
-      if (session.review) startReview(); else startStep(session.stepId);
+      if (session.compare) startCompare();
+      else if (session.review) startReview();
+      else startStep(session.stepId);
     });
     $("btnResultReview").addEventListener("click", () => { Sound.tap(); startReview(); });
     $("btnResultHome").addEventListener("click", () => { Sound.tap(); renderHome(); show("Home"); });
@@ -1210,7 +1404,7 @@ const App = (() => {
     });
     show("Home");
   }
-  return { init, _test:{ genQuestion, Store, STEPS, CAT_LABELS } };
+  return { init, _test:{ genQuestion, Store, STEPS, CAT_LABELS, deriveDir } };
 })();
 App.init();
 </script>
